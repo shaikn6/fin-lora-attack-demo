@@ -97,7 +97,7 @@ def test_compare_keeps_plant_when_truncating(tokenizer, recording_probs, phrasin
 def test_app_run(app, monkeypatch, phrasing, defended):
     import torch
 
-    assert app.PHRASINGS is scoring.PHRASINGS
+    assert app.scoring.PHRASINGS is scoring.PHRASINGS
     tok = _FakeTok()
     ids = scoring.label_token_ids(tok)
     recorded = []
