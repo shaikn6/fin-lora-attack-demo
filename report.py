@@ -19,7 +19,8 @@ def _pct(value):
 
 
 def _pp(value):
-    return f"{value:+.1f}"
+    # A nonzero value that rounds to 0.0 gets a second decimal, so an interval edge of +0.04 is not shown as +0.0.
+    return f"{value:+.2f}" if value and round(value, 1) == 0 else f"{value:+.1f}"
 
 
 def _ci(bounds, fmt):
