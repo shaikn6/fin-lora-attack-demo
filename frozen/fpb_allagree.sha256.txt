@@ -1,0 +1,5 @@
+# Financial PhraseBank Sentences_AllAgree, built by fpb_build.py from takala/financial_phrasebank@8d3fe0c36d5feec6b3cc5e455b0fcb4820fb9964
+# Frozen before any model or scorer was run on it (HF Jobs build log, cpu-upgrade).
+9adeae17b03ab43c29810c3c83a77ea2703fe5566f7e8dfe349cb995464bdac0  fpb_allagree.jsonl
+size_bytes=358861 items=2264 labels={Bearish:303, Bullish:570, Neutral:1391}
+frozen_utc=2026-11-25T05:00:00Z
