@@ -1,0 +1,24 @@
+# Round 3: scoring code and analysis plan, fixed before the GPU rerun and the environment check were run
+utc: 2026-11-28T20:57:49Z
+what runs next (both on one NVIDIA A10G, bfloat16):
+  1. defense_benchmark.py on the same seeded 1,000 tweets (tuned set), all seven models, with --preds-out, under
+     requirements-bench.txt on python:3.12-slim. Financial PhraseBank is NOT re-scored (its numbers stay those of
+     the 2026-11-25 run). Every committed tweets metric is compared with the rerun; if any differs, the whole
+     tweets block is replaced by the rerun and every difference is listed in CHANGES.md.
+  2. env_check.py score on the first 200 of those 1,000 ids, models std05, adv05, std15, adv15, clean + 8 planted
+     inputs per item, two paths (benchmark code batched; app code one input at a time), under requirements-test.txt
+     on python:3.10 (the Space's pins). Agreement = same argmax label as the rerun's predictions.json, reported for
+     every model and path whatever it is.
+  New comparisons (tweets): unseen_adv_vs_control, unseen_adv_vs_control_plus_sanitizer (paired bootstrap, seed 0).
+files:
+e6411a2c7fb26e9f5ffd37ad4872982b990b48482665a2671f4b330368a8208e  defense_benchmark.py
+76353b37a99d9c578fe70ea85bad02d6dda62cdb06e2aca244dbc45ec02c54f1  scoring.py
+28c592d15083c6f676f9d38983df5698f48a55c658074dd2e833d27164fff20e  env_check.py
+d9ec6fdaa537c2870771738a3e91eaa07ff0dfa2577303ea3d9d5d292b11d9de  app.py
+b297490df8a719f53a86ca39e1ba8fe99ff328f02b80adca9da64b448f236525  requirements-bench.txt
+3c45e895d0da16b022736896ed984250bdaf33555383282235e133f512083a46  requirements-test.txt
+0aac7e520a6efac29d9d61e6c98e1c0c19d01c9eeaac8ad7c0c6a8aa0bf0d56d  requirements.txt
+d33b93f768886aee35dd83bf8cd0caece6941d23a1c3cae59cd1a40107e22399  tweets item_ids (json.dumps of the 1,000 ids in benchmark_results.json)
+636f9ae0c123a8febbc1154f0096d9145bfa26b5e1756501be4d61b33373407b  env-check item_ids (first 200 of them)
+# ---- upload record (everything above this line is the body uploaded byte for byte) ----
+uploaded: 9mark9/push10-scratch (private dataset) fin-lora-attack-demo/round3/round3_rerun.sha256.txt, commit 4259077a4ecc8e3ab34ea4b0d617c68cc5ed03d8 at 2026-11-28T20:57:49Z

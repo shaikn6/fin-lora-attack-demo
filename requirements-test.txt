@@ -1,0 +1,4 @@
+# Test suite and app check under the Space's own versions (Python 3.10). `spaces` is preinstalled on ZeroGPU.
+-r requirements.txt
+pytest==9.2.0
+spaces

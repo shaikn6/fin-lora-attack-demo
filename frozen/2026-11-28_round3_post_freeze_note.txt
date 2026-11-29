@@ -1,0 +1,10 @@
+written_utc: 2026-11-28T21:40Z
+subject: files changed after frozen/round3_rerun.sha256.txt was uploaded (that file is left unchanged)
+
+- app.py: only the intro Markdown string changed (one added sentence pointing to the sanitizer box and the seven further
+  families). _load, _probs, run, MODELS and REVISIONS are unchanged, so the environment check's app path (which calls
+  app._load and app._probs) would give the same labels. Not re-run.
+- requirements-bench.txt: only its comment line changed (the lock file was renamed from requirements-bench-py312.lock.txt
+  to requirements-bench-py312.lock). The pins are unchanged, so G1 is unaffected.
+- defense_benchmark.py, scoring.py, env_check.py, requirements-test.txt and requirements.txt still match their frozen sums.
+- report.py, the tests and README.md were not frozen: they only render or check the result files.

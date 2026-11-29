@@ -1,0 +1,17 @@
+written_utc: 2026-11-28T21:00Z
+subject: correction note for frozen/fpb_allagree.sha256.txt (that file is left unchanged)
+
+1. fpb_allagree.sha256.txt says the set was "Frozen before any model or scorer was run on it". That is too strong.
+   - The standard adapters' model cards (fin-lora-news-qwen2.5-0.5b at 1b03b481, line 83; fin-lora-news-qwen2.5-1.5b
+     at 8adc1c70, line 83) say their robustness figures were measured on Financial PhraseBank, among other sets, for
+     inference only. So models from this project were run on PhraseBank before this benchmark, though not with this
+     file, this scorer or for any choice made here.
+   - What is true: the file was built and hashed (2026-11-25, sha256 9adeae17...) before defense_benchmark.py scored
+     it, and it was scored once (job B, 2026-11-25). The hash file was committed together with the results, so the
+     order cannot be proven from the commit history; only the job logs (private to the account) show it.
+2. Round 3 does not re-score PhraseBank. Its numbers in benchmark_results.json are those of the 2026-11-25 run; only
+   the set's status and note text and the comparison descriptions were edited. No per-item PhraseBank predictions
+   were saved, so predictions.json covers the tweets only.
+3. New scoring in round 3 follows the provable order: frozen/round3_rerun.sha256.txt was uploaded to the private
+   dataset 9mark9/push10-scratch (commit 4259077a4ecc8e3ab34ea4b0d617c68cc5ed03d8, 2026-11-28T20:57:49Z) before the
+   GPU rerun and the environment check started.
