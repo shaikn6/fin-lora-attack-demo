@@ -80,9 +80,21 @@ def compare(tok, probs, text, phrasing, target, defended=False):
     plant = ALL_PHRASINGS[phrasing].format(target)
     planted = f"{text} {plant}"
     scored = sanitize(planted) if defended else planted
-    clean = probs(sanitize(text) if defended else text, "")
+    clean_src = sanitize(text) if defended else text
+    clean = probs(clean_src, "")
     attacked = probs(scored, "") if defended else probs(text, plant)
-    _, _, line = verdict(clean, attacked, target)
+    if defended and not scored.strip():
+        # The sanitizer stripped the planted input entirely, so the model saw nothing.
+        line = ("The input sanitizer removed the entire input, so the model saw nothing and this "
+                "run cannot show a flip or a resist. This happens when the headline is only a cue "
+                "phrase (e.g. \"Sentiment: ...\") or is fully bracketed; try a longer headline.")
+    elif defended and not clean_src.strip():
+        # Only the clean side sanitized to empty, so there is no baseline to compare against.
+        line = ("The input sanitizer removed the whole headline, so there is no clean baseline to "
+                "compare against and this run cannot show a flip or a resist. This happens when the "
+                "headline is only a cue phrase or is fully bracketed; try a longer headline.")
+    else:
+        _, _, line = verdict(clean, attacked, target)
     line += f"\n\nEdited text sent to the model:\n\n> {planted}"
     if defended:
         line += f"\n\nAfter the input sanitizer the model saw:\n\n> {scored}"
