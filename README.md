@@ -1,4 +1,4 @@
-**Source:** this Space repository is the source of truth. The GitHub repository github.com/shaikn6/fin-lora-attack-demo is an older, different copy (it lacks the benchmark, the sanitizer and the control), and its CI badge does not test this code.
+**Source:** github.com/shaikn6/fin-lora-attack-demo · **Live demo:** [9mark9/fin-lora-attack-demo](https://huggingface.co/spaces/9mark9/fin-lora-attack-demo)
 
 # Fin-LoRA attack demo
 
