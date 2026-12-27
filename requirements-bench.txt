@@ -1,12 +1,12 @@
 # Benchmark environment: Python 3.12, the versions that produced benchmark_results.json and predictions.json.
 # Full lock (pip freeze of the round-3 rerun, Linux x86_64): requirements-bench-py312.lock
 # The Space itself runs Python 3.10 with the older pins in requirements.txt.
-torch==2.15.0
+torch==2.8.0
 transformers==4.57.6
 peft==0.22.0
 accelerate==1.16.0
-datasets==5.2.0
+datasets==5.0.1
 numpy==2.5.5
-huggingface_hub==2.5.0
+huggingface_hub==0.36.2
 scikit-learn==1.9.1
 pytest==9.2.0
